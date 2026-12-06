@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Colour tokens: never hardcode greys in components, use these. */
+:root {
+  --bg: #ffffff;
+  --panel: #f6f7f9;
+  --ink: #14161c;
+  --soft: #5b6170;
+  --line: #e3e6ec;
+  --pulse: #e8483b;
+  --hit: #1f8a5b;
+  --miss: #b4541a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --ink: #eef0f4;
+    --soft: #9aa1b0;
+    --line: #2a2f3a;
+    --pulse: #ff6a5c;
+    --hit: #4cc38a;
+    --miss: #f0a060;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-pulse: var(--pulse);
+  --color-hit: var(--hit);
+  --color-miss: var(--miss);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+}
+
+html { color-scheme: light dark; }
+body { background: var(--bg); color: var(--ink); }
+
+input, textarea, select {
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--pulse) 60%, transparent);
+  outline-offset: 2px;
+}
