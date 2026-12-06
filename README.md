@@ -1,5 +1,7 @@
 # ATS Pulse
 
+**Live demo: https://ats-pulse.devs.li**
+
 A fun ATS match checker for recruiters. Pick a **fake** candidate and a job post: the database finds the skills the job asks for, checks which ones the resume shows, and scores the match. You can also write your own fake candidates (by hand, with a guided builder, or with Gemini) and open any candidate to see their full resume and every scan you've run on them. An optional Python + Gemini service adds a second opinion to each scan.
 
 > **Fake resumes only.** Every candidate is invented. The database itself refuses any resume that isn't marked fictional, has an email outside `example.com/.org/.net`, or has a phone number that isn't a `555` number.
