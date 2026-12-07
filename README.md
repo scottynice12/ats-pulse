@@ -116,3 +116,26 @@ scripts/verify-sql.mjs  the 35 SQL checks
 ## Deploying (later)
 
 Vercel for the Next.js app, Render or Railway for the analyzer (set `ANALYZER_URL` to its address), and a free `yourname.devs.li` subdomain pointed at Vercel with a CNAME to `cname.vercel-dns.com`. Add the same environment variables in each host's settings, never in the code.
+
+## If the site gets buggy
+
+If https://ats-pulse.devs.li stops loading or shows an SSL or "domain not found" error, the link
+between devs.li and Vercel usually needs to be redone. Go to Vercel directly and get the two keys
+it wants added to the devs.li domain:
+
+1. In Vercel, open the project → **Settings → Domains**. If `ats-pulse.devs.li` isn't listed, add it.
+   Vercel then shows the two values it needs.
+2. On the [devs.li dashboard](https://devs.li/dashboard), add them to `ats-pulse`:
+
+   | Key | Type | Name | Value |
+   |---|---|---|---|
+   | Routing | `CNAME` | `ats-pulse` (the main record) | `cname.vercel-dns.com`, or the address Vercel shows |
+   | Ownership | `TXT` | `_vercel` (use **+ Add Record**) | the `vc-domain-verify=...` value from Vercel |
+
+3. Back in Vercel, click **Verify**. HTTPS sets itself up within a few minutes.
+
+Tips:
+- Keep the main record as `CNAME`. Don't change it to `TXT` for verification.
+- Don't put `https://` or slashes in a target.
+- `404 DEPLOYMENT_NOT_FOUND` means the domain works but has no live build yet: check the domain is
+  assigned to **Production** and the latest deploy finished.
